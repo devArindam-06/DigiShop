@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flash Offers | Sole & Soul</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <h1><a href="index.html">SOLE & SOUL</a></h1>
+            </div>
+            <nav aria-label="Main Navigation">
+                <ul>
+                    <li><a href="index.html">Collection</a></li>
+                    <li><a href="offers.html" class="active">Flash Offers</a></li>
+                    <li><a href="index.html#about">Our Story</a></li>
+                    <li><a href="index.html#cart" class="cart-link">
+                        Cart <span id="cart-count" class="badge">0</span>
+                    </a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section with Countdown -->
+        <section id="hero-offers">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h2>Flash Sale Event</h2>
+                <p>Up to 50% off on selected premium sneakers.</p>
+                
+                <!-- Countdown Timer -->
+                <div class="countdown-container">
+                    <div class="time-box">
+                        <span id="days">00</span>
+                        <small>Days</small>
+                    </div>
+                    <div class="time-box">
+                        <span id="hours">00</span>
+                        <small>Hours</small>
+                    </div>
+                    <div class="time-box">
+                        <span id="minutes">00</span>
+                        <small>Minutes</small>
+                    </div>
+                    <div class="time-box">
+                        <span id="seconds">00</span>
+                        <small>Seconds</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="offers-grid" class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Today's Deals</h2>
+                    <div class="filters">
+                        <select id="offer-filter">
+                            <option value="all">All Offers</option>
+                            <option value="high-discount">Highest Discount</option>
+                            <option value="newest">Newest Arrivals</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="product-grid" id="offer-list">
+                    <!-- Offers injected via JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Sole & Soul. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Specific script for Offers page logic
+        document.addEventListener('DOMContentLoaded', () => {
+            loadOffers();
+            startCountdown();
+        });
+
+        function loadOffers() {
+            // Reusing the main products array but adding a discount property for demo
+            const offers = products.map(p => ({
+                ...p,
+                discount: Math.floor(Math.random() * 30) + 10, // Random discount 10-40%
+                originalPrice: p.price
+            }));
+
+            const offerList = document.getElementById('offer-list');
+            offerList.innerHTML = '';
+
+            offers.forEach(product => {
+                const salePrice = (product.price * (1 - product.discount / 100)).toFixed(2);
+                const productDiv = document.createElement('div');
+                productDiv.className = 'product offer-card';
+                productDiv.innerHTML = `
+                    <div class="offer-badge">-${product.discount}% OFF</div>
+                    <img src="${product.image}" alt="${product.name}" onclick="openModal(${product.id})">
+                    <div class="product-details">
+                        <h3>${product.name}</h3>
+                        <div class="price-container">
+                            <span class="sale-price">$${salePrice}</span>
+                            <span class="original-price">$${product.originalPrice}</span>
+                        </div>
+                        <button onclick="addToCart(${product.id})" class="btn btn-primary">Add to Cart</button>
+                    </div>
+                `;
+                offerList.appendChild(productDiv);
+            });
+        }
+
+        function startCountdown() {
+            // Set a date 3 days from now
+            const countDownDate = new Date();
+            countDownDate.setDate(countDownDate.getDate() + 3);
+
+            const timer = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = countDownDate - now;
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+                document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+                document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+                document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+
+                if (distance < 0) {
+                    clearInterval(timer);
+                    document.querySelector(".countdown-container").innerHTML = "<h3>Offer Expired</h3>";
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Sole & Soul</title>
+    <link rel="stylesheet" href="admin.css">
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2><i class="fas fa-shoe-prints"></i> Admin</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active"><a href="#"><i class="fas fa-box"></i> Products</a></li>
+                    <li><a href="customers.html"><i class="fas fa-users"></i> Customers</a></li>
+                    <li><a href="analytics.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                    <li><a href="index.html"><i class="fas fa-external-link-alt"></i> View Site</a></li>
+                    <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>Product Management</h2>
+                <div class="user-profile">
+                    <span>Admin User</span>
+                    <div class="avatar">A</div>
+                </div>
+            </header>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Products</h3>
+                    <p id="total-products">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Value</h3>
+                    <p id="total-value">$0</p>
+                </div>
+            </div>
+
+            <!-- Add Product Form -->
+            <div class="form-section">
+                <h3>Add New Product</h3>
+                <form id="add-product-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Product Name</label>
+                            <input type="text" id="p-name" required placeholder="e.g. Nike Air Max">
+                        </div>
+                        <div class="form-group">
+                            <label>Price ($)</label>
+                            <input type="number" id="p-price" required placeholder="e.g. 120">
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="p-category">
+                                <option value="Running">Running</option>
+                                <option value="Basketball">Basketball</option>
+                                <option value="Casual">Casual</option>
+                                <option value="Skate">Skate</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Image URL</label>
+                            <input type="url" id="p-image" required placeholder="https://...">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Description</label>
+                            <textarea id="p-desc" rows="3" required placeholder="Product details..."></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Available Sizes (comma separated)</label>
+                            <input type="text" id="p-sizes" placeholder="8, 9, 10, 11">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-save">Save Product</button>
+                </form>
+            </div>
+
+            <!-- Product Table -->
+            <div class="table-section">
+                <h3>Current Inventory</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="product-table-body">
+                            <!-- Rows injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

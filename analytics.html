@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics | Sole & Soul Admin</title>
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2><i class="fas fa-shoe-prints"></i> Admin</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="admin.html"><i class="fas fa-box"></i> Products</a></li>
+                    <li><a href="customers.html"><i class="fas fa-users"></i> Customers</a></li>
+                    <li class="active"><a href="#"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                    <li><a href="index.html"><i class="fas fa-external-link-alt"></i> View Site</a></li>
+                    <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>Business Analytics</h2>
+                <div class="user-profile">
+                    <span>Admin User</span>
+                    <div class="avatar">A</div>
+                </div>
+            </header>
+
+            <!-- Date Range Picker -->
+            <div class="date-range">
+                <label>Period:</label>
+                <select id="date-range">
+                    <option value="7">Last 7 Days</option>
+                    <option value="30" selected>Last 30 Days</option>
+                    <option value="90">Last 90 Days</option>
+                    <option value="365">Last Year</option>
+                </select>
+                <button class="btn-refresh" onclick="loadAnalytics()">
+                    <i class="fas fa-sync"></i> Refresh
+                </button>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Sales</h3>
+                    <p id="sales-total">$0</p>
+                    <span class="trend positive"><i class="fas fa-arrow-up"></i> 12%</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Orders</h3>
+                    <p id="orders-total">0</p>
+                    <span class="trend positive"><i class="fas fa-arrow-up"></i> 8%</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Conversion Rate</h3>
+                    <p id="conversion-rate">0%</p>
+                    <span class="trend negative"><i class="fas fa-arrow-down"></i> 2%</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Top Product</h3>
+                    <p id="top-product">-</p>
+                    <span class="trend positive"><i class="fas fa-star"></i> Best Seller</span>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Sales Over Time</h3>
+                    <canvas id="salesChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Product Categories</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Top Products Table -->
+            <div class="table-section">
+                <h3>Top Selling Products</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Units Sold</th>
+                                <th>Revenue</th>
+                            </tr>
+                        </thead>
+                        <tbody id="top-products-body">
+                            <!-- Top products injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
